@@ -1,88 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 230 25% 10%;
+    --background: 240 15% 6%;
+    --foreground: 240 10% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 230 25% 10%;
+    --card: 240 12% 10%;
+    --card-foreground: 240 10% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 230 25% 10%;
+    --popover: 240 12% 10%;
+    --popover-foreground: 240 10% 96%;
 
-    --primary: 250 65% 55%;
+    --primary: 258 90% 66%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 230 25% 10%;
+    --secondary: 240 10% 16%;
+    --secondary-foreground: 240 10% 96%;
 
-    --muted: 220 15% 94%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 8% 55%;
 
-    --accent: 170 60% 45%;
+    --accent: 185 80% 50%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 250 65% 55%;
+    --border: 240 10% 18%;
+    --input: 240 10% 18%;
+    --ring: 258 90% 66%;
 
-    --radius: 0.75rem;
+    --radius: 0.85rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 250 65% 55%;
-  }
-
-  .dark {
-    --background: 230 25% 7%;
-    --foreground: 220 20% 95%;
-
-    --card: 230 25% 10%;
-    --card-foreground: 220 20% 95%;
-
-    --popover: 230 25% 10%;
-    --popover-foreground: 220 20% 95%;
-
-    --primary: 250 65% 60%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 230 20% 16%;
-    --secondary-foreground: 220 20% 95%;
-
-    --muted: 230 20% 16%;
-    --muted-foreground: 220 15% 60%;
-
-    --accent: 170 60% 50%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 230 20% 18%;
-    --input: 230 20% 18%;
-    --ring: 250 65% 60%;
-
-    --sidebar-background: 230 25% 8%;
-    --sidebar-foreground: 220 20% 90%;
-    --sidebar-primary: 250 65% 60%;
+    --sidebar-background: 240 15% 6%;
+    --sidebar-foreground: 240 10% 90%;
+    --sidebar-primary: 258 90% 66%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 230 20% 14%;
-    --sidebar-accent-foreground: 220 20% 90%;
-    --sidebar-border: 230 20% 16%;
-    --sidebar-ring: 250 65% 60%;
+    --sidebar-accent: 240 10% 14%;
+    --sidebar-accent-foreground: 240 10% 90%;
+    --sidebar-border: 240 10% 18%;
+    --sidebar-ring: 258 90% 66%;
   }
 }
 
@@ -92,22 +54,134 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Space Grotesk', sans-serif;
   }
 }
 
 @layer utilities {
+
+  /* ── Gradient text ── */
   .gradient-text {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    background-image: linear-gradient(135deg, hsl(258 90% 72%), hsl(185 80% 55%));
   }
 
+  /* ── Glass card ── */
   .glass-card {
-    @apply bg-card/80 backdrop-blur-lg border border-border/50;
+    background: hsl(240 12% 10% / 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(240 10% 22% / 0.8);
+  }
+
+  /* ── Glow effects ── */
+  .glow-primary {
+    box-shadow: 0 0 40px hsl(258 90% 66% / 0.25), 0 0 80px hsl(258 90% 66% / 0.1);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 40px hsl(185 80% 50% / 0.2), 0 0 80px hsl(185 80% 50% / 0.08);
+  }
+
+  /* ── Noise texture overlay ── */
+  .noise-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Animated gradient border ── */
+  .gradient-border {
+    position: relative;
+    background: hsl(240 12% 10%);
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(258 90% 66% / 0.5), hsl(185 80% 50% / 0.3), hsl(258 90% 66% / 0.5));
+    z-index: -1;
+  }
+
+  /* ── Shine badge ── */
+  .shine-badge {
+    background: linear-gradient(90deg, hsl(258 90% 66% / 0.15), hsl(185 80% 50% / 0.15));
+    border: 1px solid hsl(258 90% 66% / 0.3);
+    color: hsl(258 90% 80%);
+  }
+
+  /* ── Hero orb blobs ── */
+  .hero-orb-1 {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, hsl(258 90% 66% / 0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  .hero-orb-2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, hsl(185 80% 50% / 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  /* ── Card hover glow ── */
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: hsl(258 90% 66% / 0.4) !important;
+    box-shadow: 0 20px 60px hsl(258 90% 66% / 0.15);
+  }
+
+  /* ── Section tag ── */
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: hsl(258 90% 75%);
+    background: hsl(258 90% 66% / 0.1);
+    border: 1px solid hsl(258 90% 66% / 0.25);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+
+  /* ── Number highlight ── */
+  .stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, hsl(258 90% 80%), hsl(185 80% 60%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }
