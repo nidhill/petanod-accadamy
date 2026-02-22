@@ -53,13 +53,6 @@ const Index = () => (
 
     {/* ─── HERO ─── */}
     <section className="relative min-h-[92vh] flex items-center py-20">
-      {/* Orbs */}
-      <div className="hero-orb-1" style={{ top: "-100px", left: "-100px" }} />
-      <div className="hero-orb-2" style={{ bottom: "0px", right: "-50px" }} />
-      {/* Grid overlay */}
-      <div className="absolute inset-0 -z-10 opacity-[0.04]"
-        style={{ backgroundImage: "linear-gradient(hsl(240 10% 60%) 1px, transparent 1px), linear-gradient(90deg, hsl(240 10% 60%) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
-
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
